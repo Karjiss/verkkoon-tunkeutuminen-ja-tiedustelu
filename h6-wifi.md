@@ -175,3 +175,14 @@ Suhtautumiseni muuttui paljon. Ajattelin ennen, että langattomien verkkojen kuu
 
 ## Lähteet
 
+Aircrack-ng s.a. airodump-ng. Luettavissa: https://www.aircrack-ng.org/doku.php?id=airodump-ng.
+
+Arch Linux s.a. mdk4(8) — Arch manual pages. Luettavissa: https://man.archlinux.org/man/extra/mdk4/mdk4.8.en.
+
+Iso-Anttila, L. s.a. 01-WIFI.pdf. Haaga-Helia Moodle. Luettavissa: https://hhmoodle.haaga-helia.fi/pluginfile.php/5055846/mod_resource/content/1/01-WIFI.pdf. Luettu: 29.11.2026.
+
+Karvinen, T. & Iso-Anttila, L. 2026. Verkkoon tunkeutuminen ja tiedustelu. Luettavissa: https://terokarvinen.com/verkkoon-tunkeutuminen-ja-tiedustelu/.
+
+r4ulcl. 8.8.2023. Walkthrough WiFiChallenge Lab 2.0. Luettavissa: https://r4ulcl.com/posts/walkthrough-wifichallenge-lab-2.0/#01-what-is-the-channel-that-the-wifi-global-access-point-ap-is-currently-using.
+
+WiFiChallenge Lab s.a. Challenges. Luettavissa: https://lab.wifichallenge.com/challenges.
