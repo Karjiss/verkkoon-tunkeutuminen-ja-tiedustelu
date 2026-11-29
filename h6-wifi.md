@@ -156,9 +156,22 @@ Ajoin ```aircrack-ng``` aikaisempaan kaappaukseen käyttäen rockyou-sanalistaa 
 
 - Ok wow.
 
-
+<img width="196" height="117" alt="image" src="https://github.com/user-attachments/assets/9bc17ad0-956b-4c71-b018-c613234b62f2" />
 
 
 ## b) Opitut asiat
 
+Opin Recon-osiossa analysoimaan WiFi-liikennettä ja filteröimään sitä tilanteen mukaan. Oli mielenkiintoista, miten erilaisilla parametreillä sai erittäin paljon tuloksia ja tietoa laitteista.  Recon-osion viimeisessä tehtävässä tehty piilotetun ESSID selvitys oli todella mielenkiintoista. En olisi uskonut sen olevan noinkin "yksinkertaista".
+
+OPN-kohdassa tehtävässä 5 opin luomaan wpa_supplicant -työkalun konfigurointi-tiedostoja.
+
+PSK-osion tehtävässä opin murtamaan ```wifi-mobile```-verkon PSK-avaimen käyttäen ```aircrack-ng```-työkalua ja rockyou sanalistoja. Se oli ehkä mielenkiintoisin tehtävä, sekä myös "pelottavin". En olisi uskonut, että esijaettujen avainten murto Wifi-verkoissa olisi noin helppoa, mikäli tuo on "yleinen" tapa.
+
+
+
 ## c) Miten suhtautumisesi WLanin turvallisuuteen muuttui sen jälkeen kun teit harjoitukset?
+
+Suhtautumiseni muuttui paljon. Ajattelin ennen, että langattomien verkkojen kuuntelu ja murtautuminen olisi paljon hankalampaa. Tulen jatkossa suhtautumaan etenkin julkisiin WiFi-verkkoihin kriittisemmin ja pyrin olemaan käyttämättä niitä. Muutin jo heti kättelyssä salasanani erittäin hankaliksi, jottei niitä löytyisi ainakaan mistään rockyou-sanalistoista.
+
+## Lähteet
+
