@@ -96,6 +96,66 @@ mdk4 wlan0mon p -t F0:9F:C2:6A:88:26 -f ~/wifi-rockyou.txt
 - Tulos tuli supernopeasti, mikä yllätti.
 - ```Flag``` = wifi-free
 
+<img width="201" height="119" alt="image" src="https://github.com/user-attachments/assets/ed15bbd4-84c1-4ff5-9c76-469efde2c05e" />
+
+Halusin vielä tehdä parista eri osa-alueesta tehtäviä, joten jatkoin eteenpäin.
+
+### OPN
+
+**05. What is the flag in the hidden AP router behind default credentials?**
+
+Käytin taas läpikävelyä, sillä en oikein tiennyt miten edetä.
+
+Aloitin luomalla ```free.conf```-tiedoston, jota käytetään seuraavalla työkalulla, jotta voidaan yhdistää bashilla. Avasin tekstieditorin komennolla: ```nano free.conf``` ja syötin sinne seuraavat rivit:
+
+```
+network={
+	ssid="wifi-free"
+	key_mgmt=NONE
+	scan_ssid=1
+}
+```
+
+Sitten käytin työkalua ```wpa_supplicant```, joka on ymmärtääkseni WiFin suojaukseen ja todentamiseen käytettyö ohjelmisto.
+
+Ajoin komennon: ```wpa_supplicant -Dnl80211 -iwlan2 -c free.conf```
+
+<img width="320" height="24" alt="image" src="https://github.com/user-attachments/assets/ef6d738d-506b-4049-9929-996eb44d19b6" />
+
+Avasin toisen terminaalin root-oikeuksilla ja syötin sinne komennon: ```dhclient wlan2 -v```
+
+<img width="746" height="171" alt="image" src="https://github.com/user-attachments/assets/426f1e0b-d562-4b57-b3bb-b42477e5b8f4" />
+
+Nyt on saatu IP-osoite, jonka syötin selaimeen:
+
+<img width="284" height="289" alt="image" src="https://github.com/user-attachments/assets/018d323e-f5aa-4f69-b9c6-76c22ae2e6bd" />
+
+Kokeilin syöttää tyypilliset käyttäjä/salasana -kombot, eli admin/admin:
+
+<img width="280" height="209" alt="image" src="https://github.com/user-attachments/assets/bb1bebef-f57d-436a-8336-f2679cfd84b0" />
+
+- Klassikkotempaus!
+
+
+<img width="198" height="122" alt="image" src="https://github.com/user-attachments/assets/e0433323-2727-4473-99bd-d27eb098633b" />
+
+
+### PSK
+
+Jälleen joudun katsomaan walkthrough:ta, sillä työkalut eivät ole ihan vielä kovin tuttuja.
+
+Aloitin verkon kaappauksen ja monitoroinnin komennolla: ```airodump-ng wlan0mon -w scan-psk -c 6 --wps```
+
+Odotin hetken aikaa ja suljin monitoroinnin. Seuraavaksi tulisi käyttää ```aircrack-ng```-työkalua, jolla voidaan murtaa salasana. 
+
+Ajoin ```aircrack-ng``` aikaisempaan kaappaukseen käyttäen rockyou-sanalistaa komennolla: ```aircrack-ng scan-psk-01.cap -w ~/rockyou-top100000.txt```
+
+<img width="361" height="196" alt="image" src="https://github.com/user-attachments/assets/c85c2437-00a5-457b-95db-38320e00bfcc" />
+
+<img width="345" height="260" alt="image" src="https://github.com/user-attachments/assets/fb4c3b5b-a4a0-4280-8ad4-420db2a0d388" />
+
+- Ok wow.
+
 
 
 
