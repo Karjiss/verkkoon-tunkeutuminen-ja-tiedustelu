@@ -1,4 +1,4 @@
-<img width="416" height="142" alt="image" src="https://github.com/user-attachments/assets/1ed88d92-f6b2-4b59-ac90-18b24cf8e39e" /># h6 - WiFi
+# h6 - WiFi
 
 - Kurssi: [Verkkoon tunkeutuminen ja tiedustelu](https://terokarvinen.com/verkkoon-tunkeutuminen-ja-tiedustelu/) (Karvinen & Iso-Anttila 2026)
 - Opettajat: Tero Karvinen & Lari Iso-Anttila
