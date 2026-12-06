@@ -177,3 +177,29 @@ Siirryin ```/Downloads```-hakemistoon, johon latasin kaappauksen.
 Avasin kaappauksen ```rtl_433```-työkalulla komennolla: ```rtl_433 -r 02_FR_2_433.92M_250k.cu8```
 
 <img width="504" height="137" alt="image" src="https://github.com/user-attachments/assets/78187181-6c94-44d9-9624-4aa2df00f284" />
+
+- Tyypin mukaan signaali tulee rengaspaineen valvontajärjestelmästä.
+- Rengaspaine = 117 kilopascalia / 1,17 baria
+- Renkaan lämpötila = 18 celciusta
+- Keskitaajuus = 433,92 MHz
+- Näytteenottotaajuus =  250kHz
+
+Tiedostonimen mukaan kyse on todennäköisesti auton oikean eturenkaan rengaspainemittarista. 
+
+Signaaleissa on myös mukana CHECKSUM, joka kertoo datan pysyneen kasassa ilman virheitä tiedonsiirrossa.
+
+Sieppauksessa on kolmen viestin purske samalta ID:ltä, jotka tulevat alle sekuntin sisällä.
+
+Löysin vielä [rtl_433 man-sivulta](https://manpages.debian.org/testing/rtl-433/rtl_433.1.en.html) parametrin, jolla voin selvittää modulaation, joten kokeilin sitä komennolla: ```rtl_433 -r 02_FR_2_433.92M_250k.cu8 -M level```
+
+- ```-M level``` = Tulostaa modulaation, taajuuden, vastaanotetun signaalin voimakkuuden, signaali-kohinasuhteen ja kohinan metadatan.
+
+<img width="500" height="182" alt="image" src="https://github.com/user-attachments/assets/1b75a927-ea4f-41cf-88fb-10eba84bc4e4" />
+
+- Modulaatio = FSK (Frequency-shift keying), eli digitaalinen data on binäärimuodossa ykkösiä ja nollia ([LINK-PP 2025](https://resources.l-p.com/glossary/fsk-modulation-what-it-is-how-fsk-works-digital-communication))
+- Taajuus 1 = 434.0 MHz
+- Taajuus 2 = 433.9 Mhz
+- Signaali-kohinasuhde = 27.4 dB - 28.2 dB
+- Kohina = -27.4 dB - -28.2 dB
+
+Taajuus 1 ja 2 vahvistavat, että tiedostonimen metadata pitää paikkaansa.
