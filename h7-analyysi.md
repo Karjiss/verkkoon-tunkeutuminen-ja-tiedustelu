@@ -162,6 +162,7 @@ Työkalu, jota käytetään yleisten IEEE 802.11-protokollan haavoittuvuuksien h
 
 Aircrack-ng on työkalu, jota käytetään WiFi-verkkojen salasanan murtamiseen.
 
+
 Ensiksi ajetaan ```airodump-ng``` ja tallennetaan sen kaappaus. Sitten hyödynnetään sanalistoja ja tallennettua kaappausta ```aircrack-ng```:llä.
 
 ```aircrack-ng scan-psk-01.cap -w ~/rockyou-top100000.txt``` - Esimerkki tehtäväraportista.
@@ -169,3 +170,10 @@ Ensiksi ajetaan ```airodump-ng``` ja tallennetaan sen kaappaus. Sitten hyödynne
 ## a) Etsi tai tuota esimerkkisignaali. Analysoi se valitsemallasi automaatiotyökalulla.
 
 
+Etsin esimerkkisignaaleja netistä ja löysin Merbanan nimiseltä GitHub-käyttäjältä repositorion täynnä testisignaaleja. Latasin [rtl_433_tests](https://github.com/merbanan/rtl_433_tests)-repositoriosta Abarth 124-spiderin [signaalikaappauksen](https://github.com/merbanan/rtl_433_tests/blob/master/tests/124-spider/02_FR_2_433.92M_250k.cu8).
+
+Siirryin ```/Downloads```-hakemistoon, johon latasin kaappauksen.
+
+Avasin kaappauksen ```rtl_433```-työkalulla komennolla: ```rtl_433 -r 02_FR_2_433.92M_250k.cu8```
+
+<img width="504" height="137" alt="image" src="https://github.com/user-attachments/assets/78187181-6c94-44d9-9624-4aa2df00f284" />
