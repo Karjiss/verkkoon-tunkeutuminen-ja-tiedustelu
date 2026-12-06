@@ -14,3 +14,158 @@
 - Virtualisointiohjelmisto: **VMWare Workstation Pro**
 
 ## x) Luntti
+
+Tässä tehtävässä tein yleiskatsauksen kurssin aiheista.
+
+### [Korva netissä](https://github.com/Karjiss/verkkoon-tunkeutuminen-ja-tiedustelu/blob/main/h1-korva-netissa.md)
+
+**Spektri**
+
+<img width="1191" height="616" alt="image" src="https://github.com/user-attachments/assets/2fe9617d-4ac7-44c5-b67c-42be822d004d" />
+- Taajuus kasvaa vasemmalta oikealle spektrissä.
+- Taajuuden kasvaessa antennin pituus, aallon pituus ja läpäisy pienenee.
+- Mitä korkeampi taajuus, sitä suurempi kyky siirtää tietoa. 
+
+**Aallonpituuden laskukaava:** \frac{c}{f}$ ([Radio-Amatööri-Wiki 2006](https://wiki.sral.fi/wiki/Aallonpituus))
+
+Esimerkiksi lentokoneet lähettävät säännöllisesti radiosignaaleilla tietoa navigointia ja turvallisuutta varten. 
+
+### [Nuuh](https://github.com/Karjiss/verkkoon-tunkeutuminen-ja-tiedustelu/blob/main/h2-nuuh.md)
+
+**Wireshark suodattimia:**
+
+- ```dns``` = Näyttää vain DNS tulokset
+- ```tls``` = Näyttää TLS-salatut tulokset
+- ```http``` = Näyttää salaamattomat http-yhteydet
+- ```tcp.port == <PORTTI>``` = Porttisuodatin
+- ```ip.addr == <IP-OSOITE>``` = IP-suodatin
+- ```frame contains "STRING"``` = Etsii tekstin tuloksista
+
+**Linux-järjestelmien verkkoliitäntä prefixit:**
+
+| Prefix | Liitäntä |
+  | :---: | :---: |
+  | en | Ethernet |
+  | wl | WLAN |
+  | lo | Loopback-sovitin |
+
+  **TCP/IP mallin kerrokset:**
+
+  | Kerros | Tehtävä |    
+  | :---: | :---: |
+  | Link Layer | Siirtää tiedon hyödyntäen fyysisiä johtoja, sekä MAC-osoitteita. |
+  | Internet Layer | Välittää tiedon tietokoneiden välillä IPv4-osoitteita hyödyntäen. |
+  | Transport Layer | Tässä tapauksessa TCP vastaa tiedon luotettavasta välityksestä. |
+  | Application Layer | HTTP on sovellustason protokolla, joka tekee esimerkin pyynnön. |
+
+  **Wireshark analysointi:**
+
+  Wiresharkilla voit analysoida kaapattuja paketteja. Esimerkiksi selaustietoja voit tarkkailla DNS-kyselyistä ja TLS-salauksen alkuvaiheen info-osiosta.
+
+ ### [Aaltoja harjaamassa](https://github.com/Karjiss/verkkoon-tunkeutuminen-ja-tiedustelu/blob/main/h3-aaltoja-harjaamassa.md)
+
+  **Radiosignaalien analysointityökalut**
+
+**URH** on GUI-työkalu, jolla voidaan analysoida radiosignaaleja. Sillä voidaan myös purkaa radiosignaalien viestejä, sekä tehdä mukautettuja dekoodereita. **RTL_433** on CLI-analysointityökalu, joka toimii samalla tavalla, kuin URH. RTL_433 on automatisoitu monitorointi ja dekoodaus työkalu, kun taas URH on sopivampi reverse-engineering hommiin ja analysointiin tuntemattomien laitteiden ja protokollien kanssa.
+
+### [NFC ja RFID](https://github.com/Karjiss/verkkoon-tunkeutuminen-ja-tiedustelu/edit/main/h4-NFC-ja-RFID.md)
+
+**RFID laitteet kotonani:**
+
+| Laite | Info |
+  | :---: | :---: |
+  | iPhone |  Apple Pay & luku/kirjoitus kikkailulla | 
+  | Koiran mikrosiru |  Koirien tiedot eläinlääkärissä | 
+  | Parkkihallin ovilätkä |  Aukeaa ovet | 
+  | Roskaputken avauslätkä | Roskaputkien avaaminen |
+  | Maksukortit |  Visa jnejne.. |
+  | Kotiavaimet |  Abloyn sähkölukko-avaimet |
+  | HSL-kortti | Matkan osto julkisissa | 
+  | Passi | Matkustusturvallisuus, väärennysten ehkäisy jne. |
+
+**APDU**
+
+APDU on tiedonsiirtomuoto, jota käytetään älykorttien ja älykorttilukijoiden välisessä kommunikoinnissa (Master-slave arkkitehtuuri).
+
+**Komento-APDU (Lukija lähettää 4 tavun headerin ja valinnaisen bodyn):**
+
+| Tavu | Kenttä | Tila | Kuvaus |
+| :---: | :---: | :---: | :---: |
+| 1 | CLA (Class) | Pakollinen | Määrittää komennon luokan |
+| 2 | INS (Instruction) | Pakollinen | Käsky (SELECT, READ, VERIFY jnejne) |
+| 3 | P1 (Parameter 1) | Pakollinen | Komennon ensimmäinen parametri |
+| 4 | P2 (Parameter 2) | Pakollinen | Komennon toinen parametri |
+| 5 | Lc (Length of command) | Valinnainen | Ilmoittaa tulevan data-kentän pituuden tavuina |
+| 6..n | Data | Valinnainen | Kortille kirjoitettava tai lähetettävä hyötykuorma (pituus Lc) |
+| n+1 | Le (Length expected) | Valinnainen | Odotetun vastausdatan enimmäispituus tavuina ( Arvo "00" tarkoittaa yleensä kaikkea saatavilla olevaa dataa 256 tavuun asti) |
+
+**Vastaus-APDU (Älykortti palauttaa valinnaisen datan ja pakollisen 2 tavun headerin)**
+
+| Tavu | Kenttä | Tila | Kuvaus |
+| :---: | :---: | :---: | :---: |
+| 1..n | Data | Valinnainen | Kortin palauttama tieto |
+| n+1 | SW1 (Status Word 1) | Pakollinen | Komennon suorituksen tilakoodin ensimmäinen osa |
+| n+2 | SW2 (Status Word 2) | Pakollinen | Komennon suorituksen tilakoodin toinen osa |
+
+**Yleisiä APDU-komentoja**
+
+- ```SELECT``` (A4)
+  - Valitsee kortilla sovelluksen tai tiedoston aktiiviseksi jatkoa varten.
+- ```READ BINARY``` (B0)
+  - Lukee raakadataa tavu kerrallaan "läpinäkyvästä" tiedostosta, joka on tekstitiedosto täynnä peräkkäisiä tavuja.
+- ```UPDATE BINARY``` (D6)
+  - Kirjoittaa tai ylikirjoittaa dataa "läpinäkyvään" tiedostoon.
+- ```READ RECORD``` (B2)
+  - Lukee yksittäisen tietueen rakenteellisesta tiedostosta, joka on enemmänkin tietokanta verrattuna äskeiseen "läpinäkyvään" tiedostoon.
+- ```VERIFY``` (20)
+  - Todentaa käyttäjän tai lukijan oikeudet, esimerkiksi PIN-koodin tarkistus.
+
+Suluissa olevat heksadesimaaliluvut ovat komentojen tunnisteet.
+
+### [Labratakki](https://github.com/Karjiss/verkkoon-tunkeutuminen-ja-tiedustelu/blob/main/h5-labratakki.md)
+
+**Mininet komennot:**
+
+- ```ryu-manager ryu.app.simple_switch_13``` - Käynnistää verkko-ohjaimet.
+
+
+- ```sudo mn --topo single,3 --mac --switch ovsk --controller remote``` - Luo verkon topologian.
+
+- ```xterm``` - Avaa xterm ikkunan, joka emuloi terminaali-ikkunaa.
+
+Mininetillä voidaan simuloida verkkoja, joihin voidaan kohdistaa turvallisesti erilaisia hyökkäyksiä, kuten SSH-honeypottia, palvelunestohyökkäyksiä, ICMP spoofing, TCP session hijacking jne.
+
+### [WiFi](https://github.com/Karjiss/verkkoon-tunkeutuminen-ja-tiedustelu/blob/main/h6-wifi.md)
+
+**Airodump-ng:**
+
+```sudo airodump-ng wlan0mon -w scan --manufacturer --wps --band abg```
+
+- ```--manufacturer``` = Näyttää laitteen valmistajan.
+- ```--wps``` = Näyttää WPS-tiedot, mikäli niitä on.
+- ```--band``` = Määrittää kuunneltavat kaistat.
+
+**Airodump monitoroinnin MAC-osoitekenttiä:**
+
+- ```BSSID``` = Access pointin MAC-osoite.
+- ```STATION``` = Access pointia etsivän laitteen MAC-osoite.
+
+**MDK4:**
+
+Työkalu, jota käytetään yleisten IEEE 802.11-protokollan haavoittuvuuksien hyväksikäyttöön. Raportissa tällä selvitettiin piilotetun access pointin **ESSID**. MDK4 käyttää sanalistoja.
+
+**MDK4 esimerkkikomento:**
+
+```mdk4 wlan0mon p -t F0:9F:C2:6A:88:26 -f ~/wifi-rockyou.txt```
+
+**Aircrack-ng:**
+
+Aircrack-ng on työkalu, jota käytetään WiFi-verkkojen salasanan murtamiseen.
+
+Ensiksi ajetaan ```airodump-ng``` ja tallennetaan sen kaappaus. Sitten hyödynnetään sanalistoja ja tallennettua kaappausta ```aircrack-ng```:llä.
+
+```aircrack-ng scan-psk-01.cap -w ~/rockyou-top100000.txt``` - Esimerkki tehtäväraportista.
+
+## a) Etsi tai tuota esimerkkisignaali. Analysoi se valitsemallasi automaatiotyökalulla.
+
+
