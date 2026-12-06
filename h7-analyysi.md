@@ -209,13 +209,13 @@ Oli mielenkiintoista tutkia rtl_433:sella syvemmin sieppauksia.
 
 ## Lähteet
 
-Debian Manpages 2026. rtl_433(1) — rtl-433 — Debian testing. luettavissa: https://manpages.debian.org/testing/rtl-433/rtl_433.1.en.html
+Debian Manpages 2026. rtl_433(1) — rtl-433 — Debian testing. Luettavissa: https://manpages.debian.org/testing/rtl-433/rtl_433.1.en.html
 
-Karjalainen, J. 2026. h1-korva-netissa.md. GitHub. luettavissa: https://github.com/Karjiss/verkkoon-tunkeutuminen-ja-tiedustelu/blob/main/h1-korva-netissa.md
+Karjalainen, J. 2026. h1-korva-netissa.md. GitHub. Luettavissa: https://github.com/Karjiss/verkkoon-tunkeutuminen-ja-tiedustelu/blob/main/h1-korva-netissa.md
 
-Karjalainen, J. 2026. h2-nuuh.md. GitHub. luettavissa: https://github.com/Karjiss/verkkoon-tunkeutuminen-ja-tiedustelu/blob/main/h2-nuuh.md
+Karjalainen, J. 2026. h2-nuuh.md. GitHub. Luettavissa: https://github.com/Karjiss/verkkoon-tunkeutuminen-ja-tiedustelu/blob/main/h2-nuuh.md
 
-Karjalainen, J. 2026. h3-aaltoja-harjaamassa.md. GitHub. luettavissa: https://github.com/Karjiss/verkkoon-tunkeutuminen-ja-tiedustelu/blob/main/h3-aaltoja-harjaamassa.md
+Karjalainen, J. 2026. h3-aaltoja-harjaamassa.md. GitHub. Luettavissa: https://github.com/Karjiss/verkkoon-tunkeutuminen-ja-tiedustelu/blob/main/h3-aaltoja-harjaamassa.md
 
 Karjalainen, J. 2026. h4-NFC-ja-RFID.md. GitHub. Luettavissa: https://github.com/Karjiss/verkkoon-tunkeutuminen-ja-tiedustelu/edit/main/h4-NFC-ja-RFID.md
 
