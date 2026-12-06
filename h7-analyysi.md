@@ -201,5 +201,34 @@ Löysin vielä [rtl_433 man-sivulta](https://manpages.debian.org/testing/rtl-433
 - Taajuus 2 = 433.9 Mhz
 - Signaali-kohinasuhde = 27.4 dB - 28.2 dB
 - Kohina = -27.4 dB - -28.2 dB
+- Signaalin voimakkuus (RSSI) = 1.2 dB
 
-Taajuus 1 ja 2 vahvistavat, että tiedostonimen metadata pitää paikkaansa.
+Taajuus 1 ja 2 vahvistavat, että tiedostonimen metadata pitää paikkaansa. Ymmärtääkseni myös kohinan ja signaali-kohinasuhteen vastakkaiset tulokset kertovat, että signaali on erittäin hyvä ja tulokset pitävät paikkaansa.
+
+Oli mielenkiintoista tutkia rtl_433:sella syvemmin sieppauksia.
+
+## Lähteet
+
+Debian Manpages 2026. rtl_433(1) — rtl-433 — Debian testing. luettavissa: https://manpages.debian.org/testing/rtl-433/rtl_433.1.en.html
+
+Karjalainen, J. 2026. h1-korva-netissa.md. GitHub. luettavissa: https://github.com/Karjiss/verkkoon-tunkeutuminen-ja-tiedustelu/blob/main/h1-korva-netissa.md
+
+Karjalainen, J. 2026. h2-nuuh.md. GitHub. luettavissa: https://github.com/Karjiss/verkkoon-tunkeutuminen-ja-tiedustelu/blob/main/h2-nuuh.md
+
+Karjalainen, J. 2026. h3-aaltoja-harjaamassa.md. GitHub. luettavissa: https://github.com/Karjiss/verkkoon-tunkeutuminen-ja-tiedustelu/blob/main/h3-aaltoja-harjaamassa.md
+
+Karjalainen, J. 2026. h4-NFC-ja-RFID.md. GitHub. Luettavissa: https://github.com/Karjiss/verkkoon-tunkeutuminen-ja-tiedustelu/edit/main/h4-NFC-ja-RFID.md
+
+Karjalainen, J. 2026. h5-labratakki.md. GitHub. Luettavissa: https://github.com/Karjiss/verkkoon-tunkeutuminen-ja-tiedustelu/blob/main/h5-labratakki.md
+
+Karjalainen, J. 2026. h6-wifi.md. GitHub. Luettavissa: https://github.com/Karjiss/verkkoon-tunkeutuminen-ja-tiedustelu/blob/main/h6-wifi.md
+
+Karvinen, T. & Iso-Anttila, L. 2026. Verkkoon tunkeutuminen ja tiedustelu. Luettavissa: https://terokarvinen.com/verkkoon-tunkeutuminen-ja-tiedustelu/
+
+LINK-PP 16.9.2025. What is FSK Modulation and How Does It Work. Luettavissa: https://resources.l-p.com/glossary/fsk-modulation-what-it-is-how-fsk-works-digital-communication
+
+merbanan. 2026. rtl_433_tests. GitHub. Luettavissa: https://github.com/merbanan/rtl_433_tests
+
+merbanan 2026. 02_FR_2_433.92M_250k.cu8 (tests/124-spider). GitHub. Luettavissa: https://github.com/merbanan/rtl_433_tests/blob/master/tests/124-spider/02_FR_2_433.92M_250k.cu8
+
+Radio-Amatööri-Wiki. 2006. Aallonpituus. Luettavissa: https://wiki.sral.fi/wiki/Aallonpituus
